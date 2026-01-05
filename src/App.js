@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/navbar";
 
-function App() {
+import HomePage from "./pages/homepage";
+import LoginPage from "./pages/loginpage";
+import RegisterPage from "./pages/registerpage";
+import EventDetailPage from "./pages/eventdetailpage";
+import CheckoutPage from "./pages/checkoutpage";
+import PaymentVAPage from "./pages/PaymentVAPage";
+import NotaPage from "./pages/notapage";
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/event/:id" element={<EventDetailPage />} />
+        <Route path="/checkout/:id" element={<CheckoutPage />} />
+        <Route path="/payment/:id" element={<PaymentVAPage />} />
+        <Route path="/nota" element={<NotaPage />} />
+      </Routes>
+    </>
   );
 }
-
-export default App;
